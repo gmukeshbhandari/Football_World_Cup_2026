@@ -1,4 +1,5 @@
 import { STAGE_STYLES } from "../data/matches.js";
+import { useMatchStatus } from "../hooks/useMatchStatus.js";
 
 const COUNTRY_STYLE = {
   USA: { bg: "#0D1826", color: "#5A9FD4" },
@@ -14,14 +15,15 @@ export default function MatchCard({
 }) {
   const ss = STAGE_STYLES[m.stage] || STAGE_STYLES["Group Stage"];
   const cs = COUNTRY_STYLE[m.vc];
+  const { status, minute, countdown } = useMatchStatus(m.date, m.time);
 
   return (
     <div
-      className="match-card"
-      style={{ borderLeftColor: ss.color }}
+      className={`match-card${status === "live" ? " match-card-live" : ""}`}
+      style={{ borderLeftColor: status === "live" ? "#EF4444" : ss.color }}
       onClick={() => onClick(m)}
     >
-      {/* Top row: stage badge + bookmark */}
+      {/* Top row: stage badge + status + bookmark */}
       <div className="mc-top">
         <span
           className="stage-badge"
@@ -35,16 +37,34 @@ export default function MatchCard({
           {m.group ? ` — Grp ${m.group}` : ""}
         </span>
 
-        <button
-          className={`bm-btn${isBookmarked ? " active" : ""}`}
-          onClick={(e) => {
-            e.stopPropagation();
-            onBookmark(m.id);
-          }}
-          title={isBookmarked ? "Remove from My List" : "Save to My List"}
-        >
-          {isBookmarked ? "★" : "☆"}
-        </button>
+        <div className="mc-top-right">
+          {/* Live badge */}
+          {status === "live" && (
+            <span className="mc-live-badge">
+              <span className="live-dot" /> LIVE{" "}
+              {minute != null ? `${minute}'` : ""}
+            </span>
+          )}
+          {/* Full time badge */}
+          {status === "completed" && <span className="mc-ft-badge">FT</span>}
+          {/* Countdown for upcoming (only show if < 24h away) */}
+          {status === "upcoming" &&
+            countdown &&
+            parseInt(countdown) <= 1440 && (
+              <span className="mc-countdown-badge">in {countdown}</span>
+            )}
+
+          <button
+            className={`bm-btn${isBookmarked ? " active" : ""}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              onBookmark(m.id);
+            }}
+            title={isBookmarked ? "Remove from My List" : "Save to My List"}
+          >
+            {isBookmarked ? "★" : "☆"}
+          </button>
+        </div>
       </div>
 
       {/* Teams */}
@@ -56,7 +76,12 @@ export default function MatchCard({
 
         <div className="mc-vs">
           <span className="vs-label">VS</span>
-          <span className="vs-time">{m.time}</span>
+          <span
+            className="vs-time"
+            style={{ color: status === "live" ? "#EF4444" : undefined }}
+          >
+            {m.time}
+          </span>
         </div>
 
         <div className="mc-team away">

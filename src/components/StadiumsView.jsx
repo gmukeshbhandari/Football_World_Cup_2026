@@ -1,6 +1,6 @@
-import { useState } from "react";
 import { STADIUMS } from "../data/stadiums.js";
 import { MATCHES } from "../data/matches.js";
+import { useState } from "react";
 
 const COUNTRY_STYLE = {
   USA: { bg: "#0D1826", color: "#5A9FD4", border: "#1A3860" },

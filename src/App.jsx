@@ -5,7 +5,7 @@ import GroupsView from "./components/GroupsView.jsx";
 import StadiumsView from "./components/StadiumsView.jsx";
 import MyListView from "./components/MyListView.jsx";
 
-function App() {
+export default function App() {
   const [tab, setTab] = useState("schedule");
   const [bookmarks, setBookmarks] = useState(new Set());
 
@@ -40,5 +40,3 @@ function App() {
     </div>
   );
 }
-
-export default App;

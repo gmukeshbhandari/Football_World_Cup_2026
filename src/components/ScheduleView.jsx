@@ -4,6 +4,7 @@ import { useMatchFilter } from "../hooks/useMatchFilter.js";
 import FilterBar from "./FilterBar.jsx";
 import MatchCard from "./MatchCard.jsx";
 import MatchModal from "./MatchModal.jsx";
+import TodaySection from "./TodaySection.jsx";
 
 function fmtDate(d) {
   return new Date(d + "T12:00:00").toLocaleDateString("en-US", {
@@ -14,7 +15,6 @@ function fmtDate(d) {
   });
 }
 
-// Quick-filter pill counts per stage
 const STAGE_COUNTS = MATCHES.reduce((acc, m) => {
   acc[m.stage] = (acc[m.stage] || 0) + 1;
   return acc;
@@ -36,7 +36,10 @@ export default function ScheduleView({ bookmarks, onBookmark }) {
 
   return (
     <div className="schedule-view">
-      {/* Stage pills */}
+      {/* ── Today's Matches ── */}
+      <TodaySection onMatchClick={setModal} />
+
+      {/* ── Stage Pills ── */}
       <div className="stage-pills">
         {Object.entries(STAGE_COUNTS).map(([s, c]) => {
           const ss = STAGE_STYLES[s];
@@ -59,14 +62,14 @@ export default function ScheduleView({ bookmarks, onBookmark }) {
         })}
       </div>
 
-      {/* Filters */}
+      {/* ── Filters ── */}
       <FilterBar
         filters={filters}
         setFilters={setFilters}
         count={filtered.length}
       />
 
-      {/* Matches */}
+      {/* ── Match List ── */}
       {byDate.length === 0 ? (
         <div className="empty-state">
           <div className="empty-icon">🔍</div>
@@ -83,7 +86,6 @@ export default function ScheduleView({ bookmarks, onBookmark }) {
                 {day.matches.length} match{day.matches.length > 1 ? "es" : ""}
               </span>
             </div>
-
             <div className="matches-grid">
               {day.matches.map((m) => (
                 <MatchCard
@@ -99,7 +101,7 @@ export default function ScheduleView({ bookmarks, onBookmark }) {
         ))
       )}
 
-      {/* Modal */}
+      {/* ── Modal ── */}
       {modal && (
         <MatchModal
           match={modal}
