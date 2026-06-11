@@ -89,8 +89,7 @@ export default function GroupsView() {
   return (
     <div className="groups-view">
       <p className="view-note">
-        Top 2 teams from each group advance to the Round of 32. Updated manually
-        after each match day.
+        Top 2 teams from each group advance to the Round of 32.
       </p>
       <div className="groups-grid">
         {Object.keys(GROUPS).map((letter) => (
