@@ -1135,3 +1135,259 @@ select:focus {
     font-size: 13px;
   }
 }
+
+.ts-next-nep {
+  color: var(--gold);
+}
+
+/* ── Group standings extras ── */
+.groups-topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.standings-source {
+  display: flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.standings-loading {
+  font-size: 12px;
+  color: var(--gold);
+  padding: 6px 12px;
+  background: rgba(240, 165, 0, 0.08);
+  border: 1px solid rgba(240, 165, 0, 0.2);
+  border-radius: var(--r8);
+  margin-bottom: 4px;
+}
+.gd-pos {
+  color: #22c55e;
+  font-weight: 600;
+}
+.gd-neg {
+  color: #ef4444;
+  font-weight: 600;
+}
+.pts-highlight {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════════════════
+   MATCH CARD — scoreline (when result exists)
+═══════════════════════════════════════════════════════ */
+
+.mc-scoreline {
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 8px 0;
+}
+.mc-score-team {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+.mc-score-team-away {
+  align-items: flex-end;
+}
+.mc-score-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: var(--card2);
+  border-radius: var(--r8);
+  padding: 6px 8px;
+}
+.mc-score-num {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1;
+}
+.mc-score-sep {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.mc-goals-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  background: var(--card2);
+  border-radius: var(--r8);
+  margin-bottom: 8px;
+}
+.mc-goal-item {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mc-goal-more {
+  color: var(--gold);
+  font-style: italic;
+}
+
+/* ═══════════════════════════════════════════════════════
+   MATCH MODAL — scoreline
+═══════════════════════════════════════════════════════ */
+
+.modal-scoreline {
+  display: grid;
+  grid-template-columns: 1fr 80px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 16px;
+  background: var(--card2);
+  border-radius: var(--r12);
+}
+.modal-score-team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+}
+.modal-score-flag {
+  font-size: 34px;
+  line-height: 1;
+}
+.modal-score-name {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.modal-score-centre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.modal-score-numbers {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.modal-score-num {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1;
+}
+.modal-score-dash {
+  font-size: 22px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.modal-score-ft {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--green);
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.28);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   MATCH MODAL — goals & cards
+═══════════════════════════════════════════════════════ */
+
+.modal-goals {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.modal-goals-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.modal-goals-col-away {
+  align-items: flex-end;
+  text-align: right;
+}
+.modal-goals-divider {
+  width: 1px;
+  background: var(--border);
+  align-self: stretch;
+}
+.goal-row,
+.card-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+.modal-goals-col-away .goal-row,
+.modal-goals-col-away .card-row {
+  flex-direction: row-reverse;
+}
+.goal-icon,
+.card-icon {
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.goal-player,
+.card-player {
+  color: var(--text);
+  font-weight: 500;
+}
+.goal-tag {
+  color: var(--muted);
+  font-size: 11px;
+}
+.goal-minute,
+.card-minute {
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.modal-section-title {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.modal-cards {
+  margin-bottom: 10px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   Responsive
+═══════════════════════════════════════════════════════ */
+
+@media (max-width: 480px) {
+  .modal-scoreline {
+    grid-template-columns: 1fr 60px 1fr;
+    padding: 12px;
+  }
+  .modal-score-num {
+    font-size: 28px;
+  }
+  .modal-score-flag {
+    font-size: 26px;
+  }
+}

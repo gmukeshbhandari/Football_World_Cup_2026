@@ -39,16 +39,19 @@ A complete, professional React app showing all 104 matches of FIFA World Cup 202
 src/
 ├── main.jsx                  # React entry point
 ├── App.jsx                   # Root component + state
-├── index.css                 # All styles (dark theme, responsive)      
+├── index.css                 # All styles (dark theme, responsive)
 ├── data/
 │   ├── matches.js            # All 104 matches + stage styles
 │   ├── groups.js             # 12 groups × 4 teams
 │   └── stadiums.js           # 16 stadiums
+│   └── standings.js          # Points
+│   └── matchResults.js
 ├── hooks/
+│   └── useLocalStorage.js    # Save Favorite Game
 │   └── useMatchFilter.js     # Custom hook: filter + group by date
-|   └── useMatchStatus.js          
+|   └── useMatchStatus.js
 |── utils/
-|   └── nepalTime.js          
+|   └── nepalTime.js
 └── components/
     ├── Header.jsx             # Navigation bar + logo
     ├── FilterBar.jsx          # Search + select filters
